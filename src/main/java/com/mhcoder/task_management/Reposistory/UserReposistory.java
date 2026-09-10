@@ -5,5 +5,4 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface UserReposistory extends JpaRepository<User,Long> {
     User findByEmail(String email);
-
 }

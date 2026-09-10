@@ -33,7 +33,6 @@ public class UserServiceImpl implements UserService {
         return userDtoList;
     }
 
-
     @Override
     public User registerUser(User user) {
         return userReposistory.save(user);
