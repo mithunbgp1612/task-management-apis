@@ -18,7 +18,6 @@ public class User {
     @NotBlank(message = "Email is required")
     private String email;
 
-
     @NotBlank(message = "Password must be at least 6 characters")
     private String password;
 

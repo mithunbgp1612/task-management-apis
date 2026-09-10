@@ -44,4 +44,28 @@ public class UserServiceImpl implements UserService {
         return userReposistory.findById(id)
                 .orElseThrow(() -> new RuntimeException("User id not found"));
     }
+
+    @Override
+    public User updateById(Long id, User user) {
+        // पहले user को DB से निकालो
+        User existingUser = userReposistory.findById(id)
+                    .orElseThrow(() -> new RuntimeException("Student not found with id: " + id));
+
+            // Example: मान लो हम user का name और email update कर रहे हैं
+            existingUser.setName(user.getName());
+            existingUser.setEmail(user.getEmail());
+            existingUser.setPassword(user.getPassword());
+
+            // Save करके updated user return करो
+            return userReposistory.save(existingUser);
+    }
+
+    @Override
+    public void deleteById(Long id) {
+        User existingUser = userReposistory.findById(id)
+                .orElseThrow(() -> new RuntimeException("Student not found with id: " + id));
+        userReposistory.delete(existingUser);
+    }
+
+
 }

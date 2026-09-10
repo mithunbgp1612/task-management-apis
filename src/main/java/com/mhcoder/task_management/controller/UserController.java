@@ -28,8 +28,6 @@ public class UserController {
         return userService.getAllUser();
     }
 
-
-
     @PostMapping("/regUser")
     public ResponseEntity<ApiResponse> registerUser(@Valid @RequestBody User user) {
         User savedUser = userService.registerUser(user);
@@ -41,6 +39,18 @@ public class UserController {
     @GetMapping("/users/{id}")
     public User getById(@PathVariable  Long id){
         return userService.getByIdUser(id);
+    }
+
+    @PutMapping("/users/update/{id}")
+    public User updateById(@PathVariable Long id, @RequestBody User user) {
+        // Save करके updated user return करो
+        return userService.updateById(id,user);
+    }
+
+    @DeleteMapping("/users/delete/{id}")
+    public ResponseEntity<String> deleteById(@PathVariable Long id) {
+        userService.deleteById(id);
+        return ResponseEntity.ok("User deleted successfully with id: " + id);
     }
 
 

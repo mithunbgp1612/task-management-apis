@@ -15,6 +15,8 @@ public interface UserService {
     List<UserDto> getAllUser();
     User registerUser(User user);
     User getByIdUser(Long id);
+    User updateById(Long id, User user);
+    void deleteById(Long id);
 
 
 //
