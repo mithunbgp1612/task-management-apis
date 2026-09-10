@@ -25,6 +25,7 @@ public class UserController {
 
     @GetMapping("/users")
     public List<UserDto> getAllUser(){
+
         return userService.getAllUser();
     }
 
